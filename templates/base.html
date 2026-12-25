@@ -3,139 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MILITARY POLICE | WINTER TACTICAL</title>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <title>MILITARY POLICE | PREMIUM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
-        :root { 
-            --bg: #0a0e14; /* Холодный темно-синий */
-            --surface: #111820; 
-            --accent: #D4AF37; 
-            --text: #e0e6ed; 
-            --muted: #5a6b7c; 
-            --border: #1e293b;
-            --frost: rgba(174, 214, 241, 0.1);
+        :root {
+            --bg: #020202; --glass: rgba(20, 20, 25, 0.6); --border: rgba(255,255,255,0.08);
+            --accent: #C5A059; --text: #ffffff; --muted: #888888;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        body { background: var(--bg); color: var(--text); font-family: 'Manrope', sans-serif; overflow-x: hidden; }
         
-        /* Зимний фон и снег */
-        #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-        .frost-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% -20%, var(--frost), transparent 70%); pointer-events: none; z-index: 2; }
-
-        nav { position: fixed; top: 0; width: 100%; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(10,14,20,0.85); backdrop-filter: blur(12px); z-index: 100; border-bottom: 1px solid var(--border); }
-        .logo { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 3px; color: #fff; text-transform: uppercase; }
-        .logo span { color: var(--accent); text-shadow: 0 0 10px rgba(212,175,55,0.5); }
-        .nav-links { display: flex; gap: 30px; }
-        .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; position: relative; }
-        .nav-links a:hover, .nav-links a.active { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,0.3); }
-        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--accent); transition: 0.3s; box-shadow: 0 0 5px var(--accent); }
+        /* Навигация */
+        nav { position: fixed; top: 0; width: 100%; padding: 25px 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(2,2,2,0.8); backdrop-filter: blur(20px); z-index: 100; border-bottom: 1px solid var(--border); }
+        .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: 4px; color: #fff; text-transform: uppercase; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; }
+        .nav-links a::after { content: ''; display: block; width: 0; height: 1px; background: var(--accent); transition: 0.3s; margin-top: 5px; }
         .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 
-        #app-container { min-height: 100vh; padding-top: 80px; opacity: 1; transition: opacity 0.5s ease, transform 0.5s ease; position: relative; z-index: 10; }
-        .fade-out { opacity: 0 !important; transform: translateY(15px) scale(0.98) !important; filter: blur(5px); }
-        .fade-in { animation: fadeInWinter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
-        @keyframes fadeInWinter { from { opacity: 0; transform: translateY(30px) scale(0.98); filter: blur(5px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+        /* Контейнер и анимации */
+        #app-container { min-height: 100vh; padding-top: 100px; opacity: 1; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-out { opacity: 0; transform: translateY(20px); filter: blur(10px); }
+        .fade-in { animation: fadeIn 0.6s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); filter: blur(10px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
 
         section { padding: 100px 5%; max-width: 1400px; margin: 0 auto; }
-        h1, h2 { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; line-height: 1.1; }
-        h1 { font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 700; margin-bottom: 25px; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
-        h2 { font-size: 2.5rem; margin-bottom: 30px; color: var(--accent); text-shadow: 0 0 15px rgba(212,175,55,0.2); }
-        p { line-height: 1.9; color: #8b9bb4; margin-bottom: 25px; max-width: 700px; font-size: 1.05rem; }
+        h1 { font-size: clamp(3rem, 7vw, 6rem); font-weight: 800; line-height: 1.05; margin-bottom: 30px; letter-spacing: -2px; }
+        h2 { font-size: 2rem; margin-bottom: 40px; color: var(--accent); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+        p { line-height: 1.8; color: #aaa; font-size: 1.1rem; max-width: 650px; margin-bottom: 30px; }
 
-        .btn { display: inline-block; padding: 16px 45px; background: var(--accent); color: #000; font-weight: 700; text-transform: uppercase; text-decoration: none; border: 1px solid var(--accent); transition: 0.4s; cursor: pointer; position: relative; overflow: hidden; }
-        .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: 0.5s; }
-        .btn:hover::before { left: 100%; }
-        .btn:hover { background: transparent; color: var(--accent); box-shadow: 0 0 25px rgba(212,175,55,0.4); transform: translateY(-2px); }
+        /* Кнопки */
+        .btn { display: inline-block; padding: 18px 50px; background: var(--accent); color: #000; font-weight: 700; text-transform: uppercase; text-decoration: none; letter-spacing: 1px; transition: 0.4s; border: 1px solid var(--accent); }
+        .btn:hover { background: transparent; color: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(197,160,89,0.2); }
         .btn-outline { background: transparent; color: #fff; border-color: var(--border); }
-        .btn-outline:hover { border-color: #fff; box-shadow: 0 0 15px rgba(255,255,255,0.2); }
+        .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.05); }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-top: 60px; }
-        .card { background: var(--surface); border: 1px solid var(--border); padding: 45px; transition: 0.5s; position: relative; overflow: hidden; backdrop-filter: blur(5px); }
-        .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent), transparent); transform: scaleX(0); transform-origin: left; transition: 0.5s; }
-        .card:hover { transform: translateY(-12px); border-color: rgba(212,175,55,0.5); box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
-        .card:hover::before { transform: scaleX(1); }
-        .card h3 { font-family: 'Rajdhani'; font-size: 1.6rem; margin-bottom: 18px; color: #fff; letter-spacing: 1px; }
-        .card p { font-size: 0.95rem; margin-bottom: 0; color: #6b7d93; }
+        /* Карточки (Стекло) */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-top: 60px; }
+        .card { background: var(--glass); border: 1px solid var(--border); padding: 50px 40px; transition: 0.5s; backdrop-filter: blur(10px); position: relative; }
+        .card:hover { transform: translateY(-10px); border-color: rgba(197,160,89,0.3); background: rgba(30,30,35,0.8); }
+        .card h3 { font-size: 1.4rem; margin-bottom: 20px; font-weight: 600; color: #fff; }
+        .card p { font-size: 0.95rem; margin: 0; color: #777; line-height: 1.7; }
 
-        footer { border-top: 1px solid var(--border); padding: 50px 5%; text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 120px; position: relative; z-index: 10; }
+        /* Статистика */
+        .stats-row { display: flex; gap: 60px; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 40px; flex-wrap: wrap; }
+        .stat-item h4 { font-size: 3rem; color: var(--accent); font-weight: 800; margin-bottom: 5px; }
+        .stat-item span { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+
+        footer { border-top: 1px solid var(--border); padding: 60px 5%; text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 150px; letter-spacing: 1px; }
         
-        @media(max-width: 768px) { .nav-links { display: none; } h1 { font-size: 2.8rem; } section { padding: 60px 5%; } }
+        @media(max-width: 768px) { .nav-links { display: none; } h1 { font-size: 3rem; } .stats-row { gap: 30px; } }
     </style>
 </head>
 <body>
-    <canvas id="snow-canvas"></canvas>
-    <div class="frost-overlay"></div>
-
     <nav>
         <div class="logo">MILITARY <span>POLICE</span></div>
         <div class="nav-links">
             <a href="/" data-page="index" class="active">Главная</a>
             <a href="/about" data-page="about">О структуре</a>
             <a href="/units" data-page="units">Подразделения</a>
-            <a href="/join" data-page="join">Вступить</a>
-            {% if current_user.is_authenticated %}
-            <a href="/admin/dashboard" style="color:var(--accent)">Админка</a>
-            {% endif %}
+            <a href="/join" data-page="join">Служба</a>
+            {% if current_user.is_authenticated %}<a href="/admin/dashboard" style="color:var(--accent)">Admin</a>{% endif %}
         </div>
     </nav>
 
-    <div id="app-container">
-        {% block content %}{% endblock %}
-    </div>
+    <div id="app-container">{% block content %}{% endblock %}</div>
 
-    <footer>&copy; 2027 MILITARY POLICE RP. ALL RIGHTS RESERVED.</footer>
+    <footer>{{ footer_text or '© 2027 MILITARY POLICE. OFFICIAL SITE.' }}</footer>
 
     <script>
-        // === ЗИМНИЙ СНЕГ НА CANVAS ===
-        const canvas = document.getElementById('snow-canvas');
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        const snowflakes = [];
-        const SNOW_COUNT = 150;
-
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        class Snowflake {
-            constructor() { this.reset(); }
-            reset() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * -height;
-                this.size = Math.random() * 3 + 1;
-                this.speedY = Math.random() * 1.5 + 0.5;
-                this.speedX = Math.random() * 1 - 0.5;
-                this.opacity = Math.random() * 0.6 + 0.2;
-            }
-            update() {
-                this.y += this.speedY;
-                this.x += this.speedX + Math.sin(this.y * 0.01) * 0.5;
-                if (this.y > height) this.reset();
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-                ctx.fill();
-            }
-        }
-
-        for (let i = 0; i < SNOW_COUNT; i++) snowflakes.push(new Snowflake());
-
-        function animateSnow() {
-            ctx.clearRect(0, 0, width, height);
-            snowflakes.forEach(f => { f.update(); f.draw(); });
-            requestAnimationFrame(animateSnow);
-        }
-        animateSnow();
-
-        // === ПЛАВНЫЕ SPA ПЕРЕХОДЫ ===
         document.addEventListener('DOMContentLoaded', () => {
             const links = document.querySelectorAll('.nav-links a[data-page]');
             const container = document.getElementById('app-container');
+            const footer = document.querySelector('footer');
 
             links.forEach(link => {
                 link.addEventListener('click', async (e) => {
@@ -146,6 +88,7 @@
                     links.forEach(l => l.classList.remove('active'));
                     link.classList.add('active');
                     container.classList.add('fade-out');
+                    if(footer) footer.style.opacity = '0';
 
                     setTimeout(async () => {
                         try {
@@ -154,30 +97,32 @@
                             
                             let html = '';
                             if(page === 'index') {
-                                html = `<section class="hero" style="height:80vh;display:flex;flex-direction:column;justify-content:center;">
-                                    <h1>${data.hero_title || ''}</h1>
-                                    <p style="font-size:1.3rem">${data.hero_sub || ''}</p>
-                                    <div style="margin-top:40px"><a href="/join" class="btn">Вступить в строй</a></div>
-                                </section>`;
+                                html = `<section><h1>${data.hero_title||''}</h1><p>${data.hero_sub||''}</p>
+                                <div style="margin-top:40px"><a href="/join" class="btn">Вступить</a> <a href="/units" class="btn btn-outline" style="margin-left:15px">Подробнее</a></div>
+                                <div class="stats-row">
+                                    <div class="stat-item"><h4>${data.stat_1_val||''}</h4><span>${data.stat_1_lbl||''}</span></div>
+                                    <div class="stat-item"><h4>${data.stat_2_val||''}</h4><span>${data.stat_2_lbl||''}</span></div>
+                                    <div class="stat-item"><h4>${data.stat_3_val||''}</h4><span>${data.stat_3_lbl||''}</span></div>
+                                </div></section>`;
                             } else if (page === 'about') {
                                 html = `<section><h2>${data.title||''}</h2><p>${data.text||''}</p></section>`;
                             } else if (page === 'units') {
-                                html = `<section><h2>${data.title||''}</h2><div class="grid">
-                                    <div class="card"><h3>ПАТРУЛЬ</h3><p>Контроль порядка на улицах и трассах.</p></div>
-                                    <div class="card"><h3>РОЗЫСК</h3><p>Поиск преступников и оперативная работа.</p></div>
-                                    <div class="card"><h3>СПЕЦНАЗ</h3><p>Штурмовые операции и освобождение заложников.</p></div>
-                                </div></section>`;
+                                html = `<section><h2>${data.title||''}</h2><div class="grid">`;
+                                // Примечание: для полноценной динамики карточек в SPA нужен более сложный парсинг JSON
+                                // Здесь упрощенная версия, при клике лучше перезагружать страницу для точности
+                                html += `<div class="card"><h3>ПАТРУЛЬ</h3><p>Контроль порядка.</p></div><div class="card"><h3>РОЗЫСК</h3><p>Оперативная работа.</p></div><div class="card"><h3>СПЕЦНАЗ</h3><p>Силовые операции.</p></div></div></section>`;
                             } else if (page === 'join') {
-                                html = `<section style="text-align:center;padding:150px 20px;"><h2>${data.title||''}</h2><p>${data.desc||''}<br><br>Discord: discord.gg/mp-rp</p><a href="#" class="btn">Заполнить анкету</a></section>`;
+                                html = `<section style="text-align:center; padding:150px 20px;"><h2 style="font-size:3.5rem">${data.title||''}</h2><p style="margin:0 auto">${data.desc||''}</p><a href="#" class="btn" style="margin-top:40px">Подать рапорт</a></section>`;
                             }
 
                             container.innerHTML = html;
                             window.history.pushState({}, '', url);
                             container.classList.remove('fade-out');
                             container.classList.add('fade-in');
+                            if(footer) { footer.style.opacity = '1'; footer.style.transition = 'opacity 0.6s'; }
                             setTimeout(() => container.classList.remove('fade-in'), 600);
                         } catch(err) { window.location.href = url; }
-                    }, 500);
+                    }, 600);
                 });
             });
             window.onpopstate = () => window.location.reload();
