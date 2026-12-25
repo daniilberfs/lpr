@@ -5,9 +5,8 @@ from flask_login import LoginManager, UserMixin, login_user, logout_user, login_
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'tactical-secret-2027')
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'winter-tactical-2027')
 
-# Надежное создание пути к БД
 basedir = os.path.abspath(os.path.dirname(__file__))
 db_dir = os.path.join(basedir, 'instance')
 os.makedirs(db_dir, exist_ok=True)
@@ -18,7 +17,6 @@ db = SQLAlchemy(app)
 login_manager = LoginManager(app)
 login_manager.login_view = 'admin_login'
 
-# --- МОДЕЛИ ---
 class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
@@ -34,13 +32,11 @@ class Content(db.Model):
 def load_user(user_id):
     return User.query.get(int(user_id))
 
-# --- АВТОМАТИЧЕСКАЯ ИНИЦИАЛИЗАЦИЯ ---
 def init_db():
     with app.app_context():
         db.create_all()
         if not User.query.first():
             db.session.add(User(username='admin', password_hash=generate_password_hash('admin123')))
-            
             defaults = [
                 ('index', 'hero_title', 'ВОЕННАЯ ПОЛИЦИЯ'),
                 ('index', 'hero_sub', 'Элита правопорядка. Честь. Дисциплина.'),
@@ -58,7 +54,6 @@ def init_db():
 
 init_db()
 
-# --- МАРШРУТЫ САЙТА ---
 @app.route("/")
 def index():
     c = {x.key: x.value for x in Content.query.filter_by(page='index').all()}
@@ -79,13 +74,11 @@ def join():
     c = {x.key: x.value for x in Content.query.filter_by(page='join').all()}
     return render_template("join.html", **c)
 
-# API для AJAX переходов
 @app.route("/api/content/<page>")
 def api_content(page):
     data = {x.key: x.value for x in Content.query.filter_by(page=page).all()}
     return jsonify(data)
 
-# --- МАРШРУТЫ АДМИНКИ ---
 @app.route("/admin/login", methods=['GET', 'POST'])
 def admin_login():
     if request.method == 'POST':
