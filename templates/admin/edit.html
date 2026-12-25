@@ -2,33 +2,24 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Редактирование | MP Admin</title>
+    <title>Edit Content</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        :root { --bg: #050505; --card: #111; --accent: #D4AF37; --text: #fff; --border: #222; }
-        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
-        .edit-box { background: var(--card); padding: 40px; border: 1px solid var(--border); border-radius: 8px; width: 100%; max-width: 600px; }
-        h2 { margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
-        .meta { color: #888; font-size: 0.9rem; margin-bottom: 30px; }
-        textarea { width: 100%; padding: 15px; background: #0a0a0a; border: 1px solid var(--border); color: #fff; border-radius: 4px; outline: none; min-height: 150px; resize: vertical; font-family: inherit; margin-bottom: 20px; }
-        textarea:focus { border-color: var(--accent); }
-        .actions { display: flex; gap: 15px; }
-        button { flex: 1; padding: 14px; background: var(--accent); border: none; color: #000; font-weight: bold; text-transform: uppercase; cursor: pointer; border-radius: 4px; }
-        .cancel { background: transparent; border: 1px solid var(--border); color: #fff; }
-        .cancel:hover { border-color: #fff; }
+        body { background:#050505; color:#e0e0e0; font-family:'Inter',sans-serif; padding:40px; }
+        .box { max-width:600px; margin:0 auto; background:#0f0f11; padding:40px; border:1px solid #222; }
+        h2 { color:#D4AF37; margin-bottom:20px; text-transform:uppercase; }
+        textarea { width:100%; min-height:200px; background:#050505; border:1px solid #333; color:#fff; padding:15px; margin-bottom:20px; font-family:inherit; }
+        button { background:#D4AF37; border:none; padding:15px 30px; color:#000; font-weight:bold; cursor:pointer; }
+        a { color:#666; margin-left:20px; text-decoration:none; }
     </style>
 </head>
 <body>
-    <div class="edit-box">
-        <h2>Редактирование записи</h2>
-        <div class="meta">Раздел: {{ content.section }} | Ключ: {{ content.key }}</div>
+    <div class="box">
+        <h2>Edit: {{ content.key }}</h2>
         <form method="POST">
             <textarea name="value" required>{{ content.value }}</textarea>
-            <div class="actions">
-                <button type="submit">Сохранить изменения</button>
-                <a href="/admin/dashboard" class="cancel" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">Отмена</a>
-            </div>
+            <button type="submit">SAVE</button>
+            <a href="/admin/dashboard">Cancel</a>
         </form>
     </div>
 </body>
