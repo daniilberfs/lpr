@@ -5,16 +5,19 @@ from flask_login import LoginManager, UserMixin, login_user, logout_user, login_
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'rp-secret-key-2024')
+
+# Настройки
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'super-secret-key')
 basedir = os.path.abspath(os.path.dirname(__file__))
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'instance', 'rp_site.db')
+db_path = os.path.join(basedir, 'instance', 'site.db')
+app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{db_path}'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)
 login_manager.login_view = 'admin_login'
 
-# --- МОДЕЛИ БАЗЫ ДАННЫХ ---
+# Модели
 class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
@@ -22,7 +25,7 @@ class User(UserMixin, db.Model):
 
 class SiteContent(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    section = db.Column(db.String(50), nullable=False) # hero, stats, departments
+    section = db.Column(db.String(50), nullable=False)
     key = db.Column(db.String(100), nullable=False)
     value = db.Column(db.Text, nullable=False)
 
@@ -30,96 +33,85 @@ class SiteContent(db.Model):
 def load_user(user_id):
     return User.query.get(int(user_id))
 
+# Инициализация БД
 def init_db():
-    with app.app_context():
-        os.makedirs(os.path.join(basedir, 'instance'), exist_ok=True)
-        db.create_all()
-        
-        if not User.query.first():
-            admin = User(username='admin', password_hash=generate_password_hash('admin123'))
-            db.session.add(admin)
+    try:
+        with app.app_context():
+            os.makedirs(os.path.join(basedir, 'instance'), exist_ok=True)
+            db.create_all()
             
-            # Начальный контент в стиле RP
-            defaults = [
-                ('hero', 'title', 'Порядок.\nДисциплина.\nЧесть.'),
-                ('hero', 'desc', 'Мы обеспечиваем законность там, где другие бессильны. Патруль, дознание и спецоперации — элита военной полиции.'),
-                ('stats', 'stat1_num', '24/7'), ('stats', 'stat1_label', 'Несение службы'),
-                ('stats', 'stat2_num', '150+'), ('stats', 'stat2_label', 'Сотрудников'),
-                ('stats', 'stat3_num', '98%'), ('stats', 'stat3_label', 'Раскрываемость'),
-                ('stats', 'stat4_num', 'RP'), ('stats', 'stat4_label', 'Высокий уровень'),
-                ('cta', 'title', 'Готов встать в строй?'),
-                ('cta', 'desc', 'Заполни анкету в Discord. Офицеры отдела кадров рассмотрят твою кандидатуру в течение 24 часов.')
-            ]
-            for sec, k, v in defaults:
-                if not SiteContent.query.filter_by(section=sec, key=k).first():
-                    db.session.add(SiteContent(section=sec, key=k, value=v))
-            
-            db.session.commit()
-            print("✅ База данных инициализирована")
+            if not User.query.first():
+                admin = User(username='admin', password_hash=generate_password_hash('admin123'))
+                db.session.add(admin)
+                
+                # Добавляем контент только если его нет
+                if not SiteContent.query.first():
+                    data = [
+                        ('hero', 'title', 'Порядок.\nДисциплина.\nЧесть.'),
+                        ('hero', 'desc', 'Мы обеспечиваем законность там, где другие бессильны.'),
+                        ('stats', 's1_num', '24/7'), ('stats', 's1_lbl', 'Несение службы'),
+                        ('stats', 's2_num', '150+'), ('stats', 's2_lbl', 'Сотрудников'),
+                        ('cta', 'title', 'Готов встать в строй?'),
+                        ('cta', 'desc', 'Заполни анкету в Discord.')
+                    ]
+                    for s, k, v in data:
+                        db.session.add(SiteContent(section=s, key=k, value=v))
+                
+                db.session.commit()
+                print("✅ DB Initialized")
+    except Exception as e:
+        print(f"❌ DB Error: {e}")
 
-try:
-    init_db()
-except Exception as e:
-    print(f"⚠️ Ошибка инициализации БД: {e}")
+# Запускаем инициализацию при старте
+init_db()
 
-# --- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ---
-def get_content(section):
-    data = {}
-    for item in SiteContent.query.filter_by(section=section).all():
-        data[item.key] = item.value
-    return data
-
-# --- МАРШРУТЫ САЙТА ---
+# Маршруты
 @app.route("/")
 def index():
-    hero = get_content('hero')
-    stats = get_content('stats')
-    cta = get_content('cta')
+    hero = {c.key: c.value for c in SiteContent.query.filter_by(section='hero').all()}
+    stats_raw = {c.key: c.value for c in SiteContent.query.filter_by(section='stats').all()}
+    cta = {c.key: c.value for c in SiteContent.query.filter_by(section='cta').all()}
     
-    # Преобразуем плоский dict статистики в список для шаблона
-    stats_list = []
+    # Формируем список статистики
+    stats = []
     for i in range(1, 5):
-        num = stats.get(f'stat{i}_num', '')
-        label = stats.get(f'stat{i}_label', '')
-        if num or label:
-            stats_list.append({'num': num, 'label': label})
-            
-    return render_template("index.html", hero=hero, stats=stats_list, cta=cta)
+        n = stats_raw.get(f's{i}_num', '')
+        l = stats_raw.get(f's{i}_lbl', '')
+        if n: stats.append({'num': n, 'label': l})
+        
+    return render_template("index.html", hero=hero, stats=stats, cta=cta)
 
-# --- МАРШРУТЫ АДМИНКИ ---
 @app.route("/admin/login", methods=['GET', 'POST'])
 def admin_login():
     if request.method == 'POST':
-        user = User.query.filter_by(username=request.form['username']).first()
-        if user and check_password_hash(user.password_hash, request.form['password']):
-            login_user(user)
-            flash('Добро пожаловать, офицер!', 'success')
+        u = User.query.filter_by(username=request.form['username']).first()
+        if u and check_password_hash(u.password_hash, request.form['password']):
+            login_user(u)
             return redirect(url_for('admin_dashboard'))
-        flash('Неверные учетные данные', 'error')
+        flash('Ошибка входа', 'error')
     return render_template("admin/login.html")
-
-@app.route("/admin/logout")
-@login_required
-def admin_logout():
-    logout_user()
-    return redirect(url_for('index'))
 
 @app.route("/admin/dashboard")
 @login_required
 def admin_dashboard():
-    contents = SiteContent.query.all()
-    return render_template("admin/dashboard.html", contents=contents)
+    return render_template("admin/dashboard.html", contents=SiteContent.query.all())
 
 @app.route("/admin/edit/<int:id>", methods=['GET', 'POST'])
 @login_required
 def edit_content(id):
-    content = SiteContent.query.get_or_404(id)
+    c = SiteContent.query.get_or_404(id)
     if request.method == 'POST':
-        content.value = request.form['value']
+        c.value = request.form['value']
         db.session.commit()
-        flash('Изменения сохранены', 'success')
         return redirect(url_for('admin_dashboard'))
-    return render_template("admin/edit.html", content=content)
+    return render_template("admin/edit.html", content=c)
+
+@app.route("/admin/logout")
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('index'))
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port, debug=True)
