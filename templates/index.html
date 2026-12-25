@@ -1,11 +1,20 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero" style="height:80vh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start;">
+<section>
     <h1>{{ hero_title }}</h1>
-    <p style="font-size:1.3rem; max-width:600px">{{ hero_sub }}</p>
-    <div style="margin-top:40px; display:flex; gap:20px;">
-        <a href="/join" class="btn">Вступить в строй</a>
-        <a href="/units" class="btn btn-outline">Подразделения</a>
+    <p>{{ hero_sub }}</p>
+    <div style="margin-top:40px">
+        <a href="/join" class="btn">Вступить</a> 
+        <a href="/units" class="btn btn-outline" style="margin-left:15px">Подробнее</a>
+    </div>
+    
+    <div class="stats-row">
+        {% for stat in stats %}
+        <div class="stat-item">
+            <h4>{{ stat.val }}</h4>
+            <span>{{ stat.lbl }}</span>
+        </div>
+        {% endfor %}
     </div>
 </section>
 {% endblock %}
