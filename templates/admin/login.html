@@ -2,17 +2,17 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>ADMIN ACCESS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600&display=swap" rel="stylesheet">
+    <title>ADMIN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600&display=swap" rel="stylesheet">
     <style>
-        body { background:#0a0e14; color:#fff; font-family:'Rajdhani',sans-serif; height:100vh; display:flex; align-items:center; justify-content:center; margin:0; }
-        .box { background:#111820; padding:50px; border:1px solid #1e293b; width:400px; text-align:center; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
-        h2 { letter-spacing:3px; margin-bottom:30px; color:#D4AF37; text-shadow: 0 0 10px rgba(212,175,55,0.3); }
-        input { width:100%; padding:15px; background:#0a0e14; border:1px solid #1e293b; color:#fff; margin-bottom:20px; outline:none; font-family:inherit; transition: 0.3s; }
-        input:focus { border-color:#D4AF37; box-shadow: 0 0 10px rgba(212,175,55,0.2); }
-        button { width:100%; padding:15px; background:#D4AF37; border:none; color:#000; font-weight:700; font-family:inherit; cursor:pointer; text-transform:uppercase; transition: 0.3s; }
-        button:hover { background: #e5c158; box-shadow: 0 0 15px rgba(212,175,55,0.4); }
-        .flash { color:#ff4444; margin-bottom:20px; font-size:0.9rem; }
+        body { background:#020202; color:#fff; font-family:'Manrope',sans-serif; height:100vh; display:flex; align-items:center; justify-content:center; margin:0; }
+        .box { background:rgba(20,20,25,0.8); padding:60px; border:1px solid rgba(255,255,255,0.1); width:420px; backdrop-filter:blur(20px); }
+        h2 { letter-spacing:4px; margin-bottom:40px; color:#C5A059; font-size:1.2rem; text-align:center; }
+        input { width:100%; padding:18px; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1); color:#fff; margin-bottom:20px; outline:none; font-family:inherit; transition:0.3s; }
+        input:focus { border-color:#C5A059; }
+        button { width:100%; padding:18px; background:#C5A059; border:none; color:#000; font-weight:700; font-family:inherit; cursor:pointer; text-transform:uppercase; letter-spacing:2px; transition:0.3s; }
+        button:hover { background:#d4b06a; }
+        .flash { color:#ff4444; margin-bottom:20px; font-size:0.85rem; text-align:center; }
     </style>
 </head>
 <body>
@@ -22,9 +22,9 @@
             {% if messages %}<div class="flash">{{ messages[0][1] }}</div>{% endif %}
         {% endwith %}
         <form method="POST">
-            <input type="text" name="username" placeholder="USERNAME" required>
+            <input type="text" name="username" placeholder="USERNAME" required autocomplete="off">
             <input type="password" name="password" placeholder="PASSWORD" required>
-            <button type="submit">AUTHENTICATE</button>
+            <button type="submit">ENTER</button>
         </form>
     </div>
 </body>
