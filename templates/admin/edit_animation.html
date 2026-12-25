@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки анимации</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="christmas-lights"></div>
+    
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">⭐</div>
+                <div class="logo-text">
+                    <h1>НАСТРОЙКИ АНИМАЦИИ</h1>
+                    <p>Изменение параметров</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/admin/dashboard">← Назад</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="admin-dashboard">
+        <div class="animation-card" style="max-width: 600px; margin: 40px auto;">
+            <h2>🎨 {{ animation.setting_name }}</h2>
+            
+            <form method="POST">
+                <div class="form-group">
+                    <label>Значение:</label>
+                    <input type="text" name="setting_value" value="{{ animation.setting_value }}" required>
+                    <small style="color: #c0c0c0; display: block; margin-top: 5px;">
+                        {% if 'enabled' in animation.setting_name %}
+                            Используйте: true или false
+                        {% elif 'count' in animation.setting_name %}
+                            Введите число (например: 50)
+                        {% elif 'speed' in animation.setting_name %}
+                            Введите число в секундах (например: 5)
+                        {% endif %}
+                    </small>
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-success">💾 Сохранить</button>
+                    <a href="/admin/dashboard" class="btn btn-danger">❌ Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

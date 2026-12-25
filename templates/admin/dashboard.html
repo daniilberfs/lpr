@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админка - Панель управления</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="christmas-lights"></div>
+    
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">⭐</div>
+                <div class="logo-text">
+                    <h1>АДМИН-ПАНЕЛЬ</h1>
+                    <p>Управление сайтом</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/">Сайт</a></li>
+                    <li><a href="/admin/dashboard">Панель</a></li>
+                    <li><a href="/admin/logout" style="color: #ff6b6b;">Выход</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="admin-dashboard">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <div class="admin-header">
+            <h1>⚙️ Управление контентом и анимациями</h1>
+            <div>
+                <a href="/admin/logout" class="btn btn-danger">Выйти</a>
+            </div>
+        </div>
+        
+        <!-- Секция анимаций -->
+        <h2 style="color: #ffd700; margin: 30px 0 20px;">🎨 Настройки анимаций</h2>
+        <div class="cards-grid">
+            {% for anim in animations %}
+            <div class="animation-card">
+                <h3>{{ anim.setting_name }}</h3>
+                <form method="POST" action="/admin/animation/{{ anim.id }}">
+                    <div class="form-group">
+                        <input type="text" name="setting_value" value="{{ anim.setting_value }}" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Секция контента -->
+        <h2 style="color: #ffd700; margin: 40px 0 20px;">📝 Редактирование контента</h2>
+        <table class="content-table">
+            <thead>
+                <tr>
+                    <th>Страница</th>
+                    <th>Ключ</th>
+                    <th>Значение</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for content in contents %}
+                <tr>
+                    <td>{{ content.page }}</td>
+                    <td>{{ content.key }}</td>
+                    <td>{{ content.value[:50] }}{% if content.value|length > 50 %}...{% endif %}</td>
+                    <td>
+                        <a href="/admin/edit/{{ content.id }}" class="btn btn-primary">Редактировать</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <!-- Добавить новый контент -->
+        <h2 style="color: #ffd700; margin: 40px 0 20px;">➕ Добавить новый контент</h2>
+        <div class="animation-card">
+            <form method="POST" action="/admin/add-content">
+                <div class="form-group">
+                    <label>Страница:</label>
+                    <select name="page" required>
+                        <option value="index">Главная</option>
+                        <option value="about">О нас</option>
+                        <option value="functions">Функции</option>
+                        <option value="contacts">Контакты</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ключ:</label>
+                    <input type="text" name="key" placeholder="например: hero_title" required>
+                </div>
+                <div class="form-group">
+                    <label>Значение:</label>
+                    <textarea name="value" placeholder="Текст контента..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Добавить</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

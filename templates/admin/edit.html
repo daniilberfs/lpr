@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование контента</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="christmas-lights"></div>
+    
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">⭐</div>
+                <div class="logo-text">
+                    <h1>РЕДАКТИРОВАНИЕ</h1>
+                    <p>Изменение контента</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/admin/dashboard">← Назад</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="admin-dashboard">
+        <div class="animation-card" style="max-width: 800px; margin: 40px auto;">
+            <h2>✏️ Редактирование: {{ content.key }}</h2>
+            <p style="color: #c0c0c0; margin-bottom: 20px;">Страница: {{ content.page }}</p>
+            
+            <form method="POST">
+                <div class="form-group">
+                    <label>Значение:</label>
+                    <textarea name="value" rows="10" required>{{ content.value }}</textarea>
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-success">💾 Сохранить</button>
+                    <a href="/admin/dashboard" class="btn btn-danger">❌ Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
