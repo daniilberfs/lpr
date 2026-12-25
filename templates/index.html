@@ -5,275 +5,68 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Военная Полиция | RP Server</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    
     <style>
-        :root {
-            --bg-dark: #050505;
-            --card-bg: #111111;
-            --accent: #D4AF37; /* Благородное золото */
-            --text-main: #ffffff;
-            --text-muted: #888888;
-            --border: #222222;
-        }
-
+        :root { --bg-dark: #050505; --card-bg: #111111; --accent: #D4AF37; --text-main: #ffffff; --text-muted: #888888; --border: #222222; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* --- Анимации --- */
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes pulseGlow {
-            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
-            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* --- Header --- */
-        header {
-            position: fixed;
-            top: 0; width: 100%;
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(5, 5, 5, 0.8);
-            backdrop-filter: blur(10px);
-            z-index: 100;
-            border-bottom: 1px solid var(--border);
-        }
-
+        body { background-color: var(--bg-dark); color: var(--text-main); font-family: 'Inter', sans-serif; overflow-x: hidden; line-height: 1.6; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        header { position: fixed; top: 0; width: 100%; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(10px); z-index: 100; border-bottom: 1px solid var(--border); }
         .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; }
         .logo span { color: var(--accent); }
-
-        nav a {
-            margin-left: 30px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: 0.3s;
-        }
+        nav a { margin-left: 30px; font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
         nav a:hover { color: var(--text-main); }
-
-        /* --- Hero Section --- */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 20px;
-            background: radial-gradient(circle at center, #1a1a1a 0%, var(--bg-dark) 70%);
-        }
-
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 800;
-            text-transform: uppercase;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            animation: fadeInUp 1s ease-out forwards;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin-bottom: 40px;
-            animation: fadeInUp 1s ease-out 0.2s forwards;
-            opacity: 0;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 20px;
-            animation: fadeInUp 1s ease-out 0.4s forwards;
-            opacity: 0;
-        }
-
-        .btn {
-            padding: 15px 40px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: 0.3s;
-            text-decoration: none;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: #000;
-            border: 1px solid var(--accent);
-        }
-        .btn-primary:hover {
-            background: transparent;
-            color: var(--accent);
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--border);
-        }
-        .btn-secondary:hover {
-            border-color: var(--text-main);
-            background: rgba(255,255,255,0.05);
-        }
-
-        /* --- Stats Bar --- */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            background: var(--card-bg);
-        }
-
-        .stat-item {
-            padding: 40px 20px;
-            text-align: center;
-            border-right: 1px solid var(--border);
-        }
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px; background: radial-gradient(circle at center, #1a1a1a 0%, var(--bg-dark) 70%); }
+        .hero h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; text-transform: uppercase; line-height: 1.1; margin-bottom: 20px; white-space: pre-line; animation: fadeInUp 1s ease-out forwards; }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin-bottom: 40px; animation: fadeInUp 1s ease-out 0.2s forwards; opacity: 0; }
+        .btn-group { display: flex; gap: 20px; animation: fadeInUp 1s ease-out 0.4s forwards; opacity: 0; }
+        .btn { padding: 15px 40px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border-radius: 4px; cursor: pointer; transition: 0.3s; text-decoration: none; }
+        .btn-primary { background: var(--accent); color: #000; border: 1px solid var(--accent); }
+        .btn-primary:hover { background: transparent; color: var(--accent); box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
+        .btn-secondary { background: transparent; color: var(--text-main); border: 1px solid var(--border); }
+        .btn-secondary:hover { border-color: var(--text-main); background: rgba(255,255,255,0.05); }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--card-bg); }
+        .stat-item { padding: 40px 20px; text-align: center; border-right: 1px solid var(--border); }
         .stat-item:last-child { border-right: none; }
-
-        .stat-num {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--accent);
-            display: block;
-            margin-bottom: 5px;
-        }
-        .stat-label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* --- Departments --- */
-        .departments {
-            padding: 100px 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            margin-bottom: 60px;
-        }
-        .section-header h2 {
-            font-size: 2.5rem;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
+        .stat-num { font-size: 2.5rem; font-weight: 800; color: var(--accent); display: block; margin-bottom: 5px; }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; }
+        .departments { padding: 100px 5%; max-width: 1400px; margin: 0 auto; }
+        .section-header { margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; text-transform: uppercase; margin-bottom: 10px; }
         .section-header p { color: var(--text-muted); }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            padding: 40px;
-            transition: 0.4s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card:hover {
-            border-color: var(--accent);
-            transform: translateY(-10px);
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 3px;
-            background: var(--accent);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: 0.4s;
-        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); padding: 40px; transition: 0.4s; position: relative; overflow: hidden; }
+        .card:hover { border-color: var(--accent); transform: translateY(-10px); }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: 0.4s; }
         .card:hover::before { transform: scaleX(1); }
-
-        .card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-        }
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; text-transform: uppercase; }
         .card p { color: var(--text-muted); font-size: 0.95rem; }
-
-        /* --- CTA Section --- */
-        .cta {
-            padding: 120px 20px;
-            text-align: center;
-            background: linear-gradient(to bottom, var(--bg-dark), #0f0f0f);
-        }
+        .cta { padding: 120px 20px; text-align: center; background: linear-gradient(to bottom, var(--bg-dark), #0f0f0f); }
         .cta h2 { font-size: 3rem; margin-bottom: 20px; text-transform: uppercase; }
         .cta p { color: var(--text-muted); margin-bottom: 40px; max-width: 500px; margin-inline: auto; }
-
-        /* --- Footer --- */
-        footer {
-            padding: 40px 5%;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
-
-        /* Mobile */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .btn-group { flex-direction: column; width: 100%; }
-            .btn { width: 100%; text-align: center; }
-            nav { display: none; }
-            .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
-        }
+        footer { padding: 40px 5%; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.8rem; }
+        @media (max-width: 768px) { .hero h1 { font-size: 2.5rem; } .btn-group { flex-direction: column; width: 100%; } .btn { width: 100%; text-align: center; } nav { display: none; } .stat-item { border-right: none; border-bottom: 1px solid var(--border); } }
     </style>
 </head>
 <body>
-
     <header>
         <div class="logo">MILITARY <span>POLICE</span></div>
         <nav>
             <a href="#about">О нас</a>
             <a href="#deps">Подразделения</a>
             <a href="#join">Вступить</a>
+            {% if current_user.is_authenticated %}
+            <a href="/admin/dashboard" style="color: var(--accent);">Админка</a>
+            {% endif %}
         </nav>
     </header>
 
     <section class="hero">
-        <h1>Порядок.<br>Дисциплина.<br>Честь.</h1>
-        <p>Мы обеспечиваем законность там, где другие бессильны. Патруль, дознание и спецоперации — элита военной полиции.</p>
+        <h1>{{ hero.title }}</h1>
+        <p>{{ hero.desc }}</p>
         <div class="btn-group">
             <a href="#join" class="btn btn-primary">Подать заявку</a>
             <a href="#deps" class="btn btn-secondary">Узнать больше</a>
@@ -281,22 +74,12 @@
     </section>
 
     <div class="stats reveal">
+        {% for stat in stats %}
         <div class="stat-item">
-            <span class="stat-num">24/7</span>
-            <span class="stat-label">Несение службы</span>
+            <span class="stat-num">{{ stat.num }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
         </div>
-        <div class="stat-item">
-            <span class="stat-num">150+</span>
-            <span class="stat-label">Сотрудников</span>
-        </div>
-        <div class="stat-item">
-            <span class="stat-num">98%</span>
-            <span class="stat-label">Раскрываемость</span>
-        </div>
-        <div class="stat-item">
-            <span class="stat-num">RP</span>
-            <span class="stat-label">Высокий уровень</span>
-        </div>
+        {% endfor %}
     </div>
 
     <section id="deps" class="departments">
@@ -304,58 +87,10 @@
             <h2>Направления службы</h2>
             <p>Выбери свой путь в структуре военной полиции</p>
         </div>
-        
         <div class="grid">
-            <div class="card reveal">
-                <h3>Патрульная служба</h3>
-                <p>Контроль общественного порядка, проверка документов, работа на КПП и сопровождение конвоев. Лицо структуры.</p>
-            </div>
-            <div class="card reveal">
-                <h3>Уголовный розыск</h3>
-                <p>Раскрытие тяжких преступлений, оперативная работа, задержание опасных преступников и сбор улик.</p>
-            </div>
-            <div class="card reveal">
-                <h3>Кинологическая служба</h3>
-                <p>Работа со специально обученными собаками. Поиск взрывчатки, наркотиков и задержание нарушителей.</p>
-            </div>
-            <div class="card reveal">
-                <h3>Спецназ ВП</h3>
-                <p>Элитное подразделение для проведения штурмов, освобождения заложников и подавления массовых беспорядков.</p>
-            </div>
+            <div class="card reveal"><h3>Патрульная служба</h3><p>Контроль общественного порядка, проверка документов, работа на КПП и сопровождение конвоев.</p></div>
+            <div class="card reveal"><h3>Уголовный розыск</h3><p>Раскрытие тяжких преступлений, оперативная работа, задержание опасных преступников.</p></div>
+            <div class="card reveal"><h3>Кинологическая служба</h3><p>Работа со специально обученными собаками. Поиск взрывчатки и наркотиков.</p></div>
+            <div class="card reveal"><h3>Спецназ ВП</h3><p>Элитное подразделение для проведения штурмов и освобождения заложников.</p></div>
         </div>
     </section>
-
-    <section id="join" class="cta reveal">
-        <h2>Готов встать в строй?</h2>
-        <p>Заполни анкету в Discord. Офицеры отдела кадров рассмотрят твою кандидатуру в течение 24 часов.</p>
-        <a href="#" class="btn btn-primary" style="animation: pulseGlow 2s infinite;">Заполнить анкету</a>
-    </section>
-
-    <footer>
-        <p>&copy; 2024 Military Police RP. Все права защищены. Не является официальным сайтом МО РФ.</p>
-    </footer>
-
-    <script>
-        // Скрипт для анимации появления элементов при скролле
-        document.addEventListener('DOMContentLoaded', () => {
-            const reveals = document.querySelectorAll('.reveal');
-
-            const revealOnScroll = () => {
-                const windowHeight = window.innerHeight;
-                const elementVisible = 100;
-
-                reveals.forEach((reveal) => {
-                    const elementTop = reveal.getBoundingClientRect().top;
-                    if (elementTop < windowHeight - elementVisible) {
-                        reveal.classList.add('active');
-                    }
-                });
-            };
-
-            window.addEventListener('scroll', revealOnScroll);
-            // Запуск один раз при загрузке, чтобы показать элементы, которые уже видны
-            revealOnScroll();
-        });
-    </script>
-</body>
-</html>
