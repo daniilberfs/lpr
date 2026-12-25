@@ -3,46 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Редактирование контента</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Редактирование | MP Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #050505; --card: #111; --accent: #D4AF37; --text: #fff; --border: #222; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+        .edit-box { background: var(--card); padding: 40px; border: 1px solid var(--border); border-radius: 8px; width: 100%; max-width: 600px; }
+        h2 { margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
+        .meta { color: #888; font-size: 0.9rem; margin-bottom: 30px; }
+        textarea { width: 100%; padding: 15px; background: #0a0a0a; border: 1px solid var(--border); color: #fff; border-radius: 4px; outline: none; min-height: 150px; resize: vertical; font-family: inherit; margin-bottom: 20px; }
+        textarea:focus { border-color: var(--accent); }
+        .actions { display: flex; gap: 15px; }
+        button { flex: 1; padding: 14px; background: var(--accent); border: none; color: #000; font-weight: bold; text-transform: uppercase; cursor: pointer; border-radius: 4px; }
+        .cancel { background: transparent; border: 1px solid var(--border); color: #fff; }
+        .cancel:hover { border-color: #fff; }
+    </style>
 </head>
 <body>
-    <div class="christmas-lights"></div>
-    
-    <header>
-        <div class="header-content">
-            <div class="logo">
-                <div class="logo-icon">⭐</div>
-                <div class="logo-text">
-                    <h1>РЕДАКТИРОВАНИЕ</h1>
-                    <p>Изменение контента</p>
-                </div>
+    <div class="edit-box">
+        <h2>Редактирование записи</h2>
+        <div class="meta">Раздел: {{ content.section }} | Ключ: {{ content.key }}</div>
+        <form method="POST">
+            <textarea name="value" required>{{ content.value }}</textarea>
+            <div class="actions">
+                <button type="submit">Сохранить изменения</button>
+                <a href="/admin/dashboard" class="cancel" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">Отмена</a>
             </div>
-            <nav>
-                <ul>
-                    <li><a href="/admin/dashboard">← Назад</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-    
-    <div class="admin-dashboard">
-        <div class="animation-card" style="max-width: 800px; margin: 40px auto;">
-            <h2>✏️ Редактирование: {{ content.key }}</h2>
-            <p style="color: #c0c0c0; margin-bottom: 20px;">Страница: {{ content.page }}</p>
-            
-            <form method="POST">
-                <div class="form-group">
-                    <label>Значение:</label>
-                    <textarea name="value" rows="10" required>{{ content.value }}</textarea>
-                </div>
-                
-                <div style="display: flex; gap: 10px;">
-                    <button type="submit" class="btn btn-success">💾 Сохранить</button>
-                    <a href="/admin/dashboard" class="btn btn-danger">❌ Отмена</a>
-                </div>
-            </form>
-        </div>
+        </form>
     </div>
 </body>
 </html>
