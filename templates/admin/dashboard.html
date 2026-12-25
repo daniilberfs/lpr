@@ -5,17 +5,17 @@
     <title>ADMIN DASHBOARD</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        body { background:#050505; color:#e0e0e0; font-family:'Inter',sans-serif; padding:40px; }
-        header { display:flex; justify-content:space-between; margin-bottom:40px; border-bottom:1px solid #222; padding-bottom:20px; }
-        h1 { font-size:1.5rem; text-transform:uppercase; letter-spacing:2px; }
-        table { width:100%; border-collapse:collapse; }
-        th, td { padding:15px; text-align:left; border-bottom:1px solid #222; }
-        th { color:#666; font-size:0.8rem; text-transform:uppercase; }
-        tr:hover { background:#0f0f11; }
-        a { color:#D4AF37; text-decoration:none; border:1px solid #D4AF37; padding:5px 15px; font-size:0.8rem; transition:0.3s; }
-        a:hover { background:#D4AF37; color:#000; }
-        .logout { color:#666; border-color:#333; }
-        .logout:hover { background:#333; color:#fff; }
+        body { background:#0a0e14; color:#e0e6ed; font-family:'Inter',sans-serif; padding:40px; }
+        header { display:flex; justify-content:space-between; margin-bottom:40px; border-bottom:1px solid #1e293b; padding-bottom:20px; }
+        h1 { font-size:1.5rem; text-transform:uppercase; letter-spacing:2px; color: #fff; }
+        table { width:100%; border-collapse:collapse; background: #111820; border: 1px solid #1e293b; }
+        th, td { padding:18px; text-align:left; border-bottom:1px solid #1e293b; }
+        th { color:#5a6b7c; font-size:0.8rem; text-transform:uppercase; background: #0f151c; }
+        tr:hover { background:#16202c; }
+        a { color:#D4AF37; text-decoration:none; border:1px solid #D4AF37; padding:6px 18px; font-size:0.8rem; transition:0.3s; display: inline-block; }
+        a:hover { background:#D4AF37; color:#000; box-shadow: 0 0 10px rgba(212,175,55,0.3); }
+        .logout { color:#5a6b7c; border-color:#1e293b; }
+        .logout:hover { background:#1e293b; color:#fff; box-shadow: none; }
     </style>
 </head>
 <body>
@@ -28,9 +28,9 @@
         <tbody>
             {% for c in contents %}
             <tr>
-                <td style="color:#666">{{ c.page }}</td>
+                <td style="color:#5a6b7c">{{ c.page }}</td>
                 <td>{{ c.key }}</td>
-                <td style="max-width:400px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#888">{{ c.value }}</td>
+                <td style="max-width:400px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#8b9bb4">{{ c.value }}</td>
                 <td><a href="/admin/edit/{{ c.id }}">EDIT</a></td>
             </tr>
             {% endfor %}
