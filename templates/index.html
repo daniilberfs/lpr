@@ -1,97 +1,11 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Военная Полиция - Главная</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body data-snowflakes-enabled="{{ animations.get('snowflakes_enabled', 'true') }}"
-      data-snowflakes-count="{{ animations.get('snowflakes_count', '50') }}"
-      data-lights-enabled="{{ animations.get('lights_enabled', 'true') }}"
-      data-pulse-animation="{{ animations.get('pulse_animation', 'true') }}"
-      data-fall-speed-min="{{ animations.get('fall_speed_min', '5') }}"
-      data-fall-speed-max="{{ animations.get('fall_speed_max', '10') }}">
-    
-    <div class="christmas-lights"></div>
-    <div class="snowflakes"></div>
-    
-    <header>
-        <div class="header-content">
-            <div class="logo">
-                <div class="logo-icon">⭐</div>
-                <div class="logo-text">
-                    <h1>ВОЕННАЯ ПОЛИЦИЯ</h1>
-                    <p>Министерство Обороны РФ</p>
-                </div>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="/">Главная</a></li>
-                    <li><a href="/about">О нас</a></li>
-                    <li><a href="/functions">Функции</a></li>
-                    <li><a href="/contacts">Контакты</a></li>
-                    {% if current_user.is_authenticated %}
-                    <li><a href="/admin/dashboard" style="color: #ff6b6b;">Админка</a></li>
-                    {% endif %}
-                </ul>
-            </nav>
-        </div>
-    </header>
-    
-    <section class="hero">
-        <div class="hero-content">
-            <h2>{{ hero_title }}</h2>
-            <p>{{ hero_text }}</p>
-            <div class="new-year-badge">{{ new_year_badge }}</div>
-        </div>
-    </section>
-    
-    <section class="info-section">
-        <h2 class="section-title">Основные направления</h2>
-        <div class="cards-grid">
-            <div class="card">
-                <span class="card-icon">🛡️</span>
-                <h3>Охрана правопорядка</h3>
-                <p>Обеспечение законности и правопорядка в местах дислокации формирований вооружённых сил.</p>
-            </div>
-            <div class="card">
-                <span class="card-icon">🔍</span>
-                <h3>Розыскная деятельность</h3>
-                <p>Выявление, предупреждение и пресечение правонарушений среди военнослужащих.</p>
-            </div>
-            <div class="card">
-                <span class="card-icon">⚖️</span>
-                <h3>Правовая защита</h3>
-                <p>Защита жизни, здоровья, прав и свобод военнослужащих и гражданского персонала.</p>
-            </div>
-            <div class="card">
-                <span class="card-icon">🚔</span>
-                <h3>Патрулирование</h3>
-                <p>Организация патрульной службы на территории воинских частей и военных городков.</p>
-            </div>
-            <div class="card">
-                <span class="card-icon">📋</span>
-                <h3>Дознание</h3>
-                <p>Осуществление функций органа дознания по делам о преступлениях против военной службы.</p>
-            </div>
-            <div class="card">
-                <span class="card-icon">🎖️</span>
-                <h3>Контроль дисциплины</h3>
-                <p>Обеспечение воинской дисциплины и уставного порядка в войсках.</p>
-            </div>
-        </div>
-    </section>
-    
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2026 Военная Полиция Министерства Обороны РФ</p>
-            <div class="footer-links">
-                <a href="/contacts">Связаться с нами</a>
-            </div>
-        </div>
-    </footer>
-    
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-</body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" style="height:80vh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start;">
+    <h1>{{ hero_title }}</h1>
+    <p style="font-size:1.3rem; max-width:600px">{{ hero_sub }}</p>
+    <div style="margin-top:40px; display:flex; gap:20px;">
+        <a href="/join" class="btn">Вступить в строй</a>
+        <a href="/units" class="btn btn-outline">Подразделения</a>
+    </div>
+</section>
+{% endblock %}
