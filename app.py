@@ -6,16 +6,19 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'tactical-secret-2027')
+
+# Надежное создание пути к БД
 basedir = os.path.abspath(os.path.dirname(__file__))
-db_path = os.path.join(basedir, 'instance', 'tactical.db')
-os.makedirs(os.path.dirname(db_path), exist_ok=True)
-app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{db_path}'
+db_dir = os.path.join(basedir, 'instance')
+os.makedirs(db_dir, exist_ok=True)
+app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{os.path.join(db_dir, "site.db")}'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)
 login_manager.login_view = 'admin_login'
 
+# --- МОДЕЛИ ---
 class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
@@ -31,16 +34,18 @@ class Content(db.Model):
 def load_user(user_id):
     return User.query.get(int(user_id))
 
+# --- АВТОМАТИЧЕСКАЯ ИНИЦИАЛИЗАЦИЯ ---
 def init_db():
     with app.app_context():
         db.create_all()
         if not User.query.first():
             db.session.add(User(username='admin', password_hash=generate_password_hash('admin123')))
+            
             defaults = [
                 ('index', 'hero_title', 'ВОЕННАЯ ПОЛИЦИЯ'),
                 ('index', 'hero_sub', 'Элита правопорядка. Честь. Дисциплина.'),
                 ('about', 'title', 'История и Миссия'),
-                ('about', 'text', 'Мы — специализированная структура, обеспечивающая законность в Вооруженных Силах. Наша история начинается с момента основания, а миссия остается неизменной: защита тех, кто защищает Родину.'),
+                ('about', 'text', 'Мы — специализированная структура, обеспечивающая законность в Вооруженных Силах. Наша миссия: защита тех, кто защищает Родину.'),
                 ('units', 'title', 'Боевой Состав'),
                 ('join', 'title', 'ВСТУПИТЬ В РЯДЫ'),
                 ('join', 'desc', 'Заполни анкету. Пройди отбор. Стань частью элиты.')
@@ -49,9 +54,11 @@ def init_db():
                 if not Content.query.filter_by(page=p, key=k).first():
                     db.session.add(Content(page=p, key=k, value=v))
             db.session.commit()
+            print("✅ База данных и админ созданы успешно!")
 
 init_db()
 
+# --- МАРШРУТЫ САЙТА ---
 @app.route("/")
 def index():
     c = {x.key: x.value for x in Content.query.filter_by(page='index').all()}
@@ -72,12 +79,13 @@ def join():
     c = {x.key: x.value for x in Content.query.filter_by(page='join').all()}
     return render_template("join.html", **c)
 
-# API для AJAX загрузки контента (для плавных переходов)
+# API для AJAX переходов
 @app.route("/api/content/<page>")
 def api_content(page):
     data = {x.key: x.value for x in Content.query.filter_by(page=page).all()}
     return jsonify(data)
 
+# --- МАРШРУТЫ АДМИНКИ ---
 @app.route("/admin/login", methods=['GET', 'POST'])
 def admin_login():
     if request.method == 'POST':
@@ -91,8 +99,7 @@ def admin_login():
 @app.route("/admin/dashboard")
 @login_required
 def admin_dashboard():
-    contents = Content.query.all()
-    return render_template("admin/dashboard.html", contents=contents)
+    return render_template("admin/dashboard.html", contents=Content.query.all())
 
 @app.route("/admin/edit/<int:id>", methods=['GET', 'POST'])
 @login_required
