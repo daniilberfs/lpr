@@ -2,39 +2,65 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>ADMIN DASHBOARD</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <title>ADMIN PANEL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        body { background:#0a0e14; color:#e0e6ed; font-family:'Inter',sans-serif; padding:40px; }
-        header { display:flex; justify-content:space-between; margin-bottom:40px; border-bottom:1px solid #1e293b; padding-bottom:20px; }
-        h1 { font-size:1.5rem; text-transform:uppercase; letter-spacing:2px; color: #fff; }
-        table { width:100%; border-collapse:collapse; background: #111820; border: 1px solid #1e293b; }
-        th, td { padding:18px; text-align:left; border-bottom:1px solid #1e293b; }
-        th { color:#5a6b7c; font-size:0.8rem; text-transform:uppercase; background: #0f151c; }
-        tr:hover { background:#16202c; }
-        a { color:#D4AF37; text-decoration:none; border:1px solid #D4AF37; padding:6px 18px; font-size:0.8rem; transition:0.3s; display: inline-block; }
-        a:hover { background:#D4AF37; color:#000; box-shadow: 0 0 10px rgba(212,175,55,0.3); }
-        .logout { color:#5a6b7c; border-color:#1e293b; }
-        .logout:hover { background:#1e293b; color:#fff; box-shadow: none; }
+        body { background:#020202; color:#e0e0e0; font-family:'Manrope',sans-serif; padding:40px; }
+        header { display:flex; justify-content:space-between; align-items:center; margin-bottom:60px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:30px; }
+        h1 { font-size:1.4rem; text-transform:uppercase; letter-spacing:3px; color:#fff; }
+        h1 span { color:#C5A059; }
+        
+        .panel-grid { display:grid; grid-template-columns: 1fr 350px; gap:40px; }
+        
+        table { width:100%; border-collapse:collapse; background:rgba(20,20,25,0.5); border:1px solid rgba(255,255,255,0.05); }
+        th, td { padding:20px; text-align:left; border-bottom:1px solid rgba(255,255,255,0.05); }
+        th { color:#666; font-size:0.75rem; text-transform:uppercase; letter-spacing:2px; background:rgba(0,0,0,0.3); }
+        tr:hover { background:rgba(255,255,255,0.02); }
+        .tag { background:rgba(197,160,89,0.1); color:#C5A059; padding:4px 10px; font-size:0.7rem; border-radius:2px; text-transform:uppercase; letter-spacing:1px; }
+        
+        a.edit-link { color:#C5A059; text-decoration:none; border:1px solid rgba(197,160,89,0.3); padding:8px 20px; font-size:0.75rem; transition:0.3s; display:inline-block; }
+        a.edit-link:hover { background:#C5A059; color:#000; }
+        
+        .sidebar { background:rgba(20,20,25,0.5); padding:30px; border:1px solid rgba(255,255,255,0.05); height:fit-content; }
+        .sidebar h3 { color:#C5A059; margin-bottom:20px; font-size:0.9rem; text-transform:uppercase; letter-spacing:2px; }
+        .sidebar input, .sidebar textarea { width:100%; padding:15px; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1); color:#fff; margin-bottom:15px; font-family:inherit; }
+        .sidebar button { width:100%; padding:15px; background:#C5A059; border:none; color:#000; font-weight:700; cursor:pointer; text-transform:uppercase; }
+        .logout { color:#666; text-decoration:none; font-size:0.8rem; transition:0.3s; }
+        .logout:hover { color:#fff; }
     </style>
 </head>
 <body>
     <header>
-        <h1>MILITARY POLICE // ADMIN PANEL</h1>
+        <h1>MILITARY <span>POLICE</span> // CONTROL</h1>
         <a href="/admin/logout" class="logout">LOGOUT</a>
     </header>
-    <table>
-        <thead><tr><th>Page</th><th>Key</th><th>Value</th><th>Action</th></tr></thead>
-        <tbody>
-            {% for c in contents %}
-            <tr>
-                <td style="color:#5a6b7c">{{ c.page }}</td>
-                <td>{{ c.key }}</td>
-                <td style="max-width:400px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#8b9bb4">{{ c.value }}</td>
-                <td><a href="/admin/edit/{{ c.id }}">EDIT</a></td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+
+    <div class="panel-grid">
+        <div>
+            <table>
+                <thead><tr><th>Section</th><th>Key</th><th>Value Preview</th><th>Action</th></tr></thead>
+                <tbody>
+                    {% for c in contents %}
+                    <tr>
+                        <td><span class="tag">{{ c.page }}</span></td>
+                        <td style="color:#888; font-size:0.9rem">{{ c.key }}</td>
+                        <td style="max-width:300px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#555">{{ c.value }}</td>
+                        <td><a href="/admin/edit/{{ c.id }}" class="edit-link">EDIT</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="sidebar">
+            <h3>Add New Unit Card</h3>
+            <form method="POST" action="/admin/add-card">
+                <input type="text" name="title" placeholder="Card Title" required>
+                <textarea name="desc" rows="3" placeholder="Description" required></textarea>
+                <input type="number" name="order" placeholder="Sort Order (e.g. 4)" required>
+                <button type="submit">Add Card</button>
+            </form>
+        </div>
+    </div>
 </body>
 </html>
