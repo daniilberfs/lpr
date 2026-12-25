@@ -5,19 +5,20 @@ from flask_login import LoginManager, UserMixin, login_user, logout_user, login_
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'super-secret-key-2024')
 
-# Настройки
-app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'super-secret-key')
+# Настройка пути к БД (создаем папку instance, если её нет)
 basedir = os.path.abspath(os.path.dirname(__file__))
-db_path = os.path.join(basedir, 'instance', 'site.db')
-app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{db_path}'
+db_dir = os.path.join(basedir, 'instance')
+os.makedirs(db_dir, exist_ok=True)
+app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{os.path.join(db_dir, "site.db")}'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)
 login_manager.login_view = 'admin_login'
 
-# Модели
+# --- МОДЕЛИ ---
 class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
@@ -33,46 +34,41 @@ class SiteContent(db.Model):
 def load_user(user_id):
     return User.query.get(int(user_id))
 
-# Инициализация БД
+# --- АВТОМАТИЧЕСКАЯ ИНИЦИАЛИЗАЦИЯ ---
 def init_db():
-    try:
-        with app.app_context():
-            os.makedirs(os.path.join(basedir, 'instance'), exist_ok=True)
-            db.create_all()
+    with app.app_context():
+        db.create_all()
+        # Создаем админа, если его нет
+        if not User.query.first():
+            admin = User(username='admin', password_hash=generate_password_hash('admin123'))
+            db.session.add(admin)
             
-            if not User.query.first():
-                admin = User(username='admin', password_hash=generate_password_hash('admin123'))
-                db.session.add(admin)
-                
-                # Добавляем контент только если его нет
-                if not SiteContent.query.first():
-                    data = [
-                        ('hero', 'title', 'Порядок.\nДисциплина.\nЧесть.'),
-                        ('hero', 'desc', 'Мы обеспечиваем законность там, где другие бессильны.'),
-                        ('stats', 's1_num', '24/7'), ('stats', 's1_lbl', 'Несение службы'),
-                        ('stats', 's2_num', '150+'), ('stats', 's2_lbl', 'Сотрудников'),
-                        ('cta', 'title', 'Готов встать в строй?'),
-                        ('cta', 'desc', 'Заполни анкету в Discord.')
-                    ]
-                    for s, k, v in data:
-                        db.session.add(SiteContent(section=s, key=k, value=v))
-                
-                db.session.commit()
-                print("✅ DB Initialized")
-    except Exception as e:
-        print(f"❌ DB Error: {e}")
+            # Добавляем контент, если база пустая
+            if not SiteContent.query.first():
+                data = [
+                    ('hero', 'title', 'Порядок.\nДисциплина.\nЧесть.'),
+                    ('hero', 'desc', 'Мы обеспечиваем законность там, где другие бессильны.'),
+                    ('stats', 's1_num', '24/7'), ('stats', 's1_lbl', 'Несение службы'),
+                    ('stats', 's2_num', '150+'), ('stats', 's2_lbl', 'Сотрудников'),
+                    ('cta', 'title', 'Готов встать в строй?'),
+                    ('cta', 'desc', 'Заполни анкету в Discord.')
+                ]
+                for s, k, v in data:
+                    db.session.add(SiteContent(section=s, key=k, value=v))
+            
+            db.session.commit()
+            print("✅ База данных и админ созданы успешно!")
 
-# Запускаем инициализацию при старте
+# Запускаем инициализацию ДО старта сервера
 init_db()
 
-# Маршруты
+# --- МАРШРУТЫ ---
 @app.route("/")
 def index():
     hero = {c.key: c.value for c in SiteContent.query.filter_by(section='hero').all()}
     stats_raw = {c.key: c.value for c in SiteContent.query.filter_by(section='stats').all()}
     cta = {c.key: c.value for c in SiteContent.query.filter_by(section='cta').all()}
     
-    # Формируем список статистики
     stats = []
     for i in range(1, 5):
         n = stats_raw.get(f's{i}_num', '')
@@ -88,7 +84,7 @@ def admin_login():
         if u and check_password_hash(u.password_hash, request.form['password']):
             login_user(u)
             return redirect(url_for('admin_dashboard'))
-        flash('Ошибка входа', 'error')
+        flash('Неверный логин или пароль', 'error')
     return render_template("admin/login.html")
 
 @app.route("/admin/dashboard")
